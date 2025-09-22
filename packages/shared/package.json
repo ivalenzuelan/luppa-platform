@@ -1,0 +1,17 @@
+{
+    "name": "@luppa/shared",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "scripts": {
+      "type-check": "tsc --noEmit",
+      "build": "tsc"
+    },
+    "dependencies": {
+      "@luppa/database": "workspace:*"
+    },
+    "devDependencies": {
+      "typescript": "^5.0.0"
+    }
+  }
