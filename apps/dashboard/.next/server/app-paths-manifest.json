@@ -1,7 +1,9 @@
 {
   "/not-found": "app/not-found.js",
-  "/api/stats/route": "app/api/stats/route.js",
-  "/api/items/route": "app/api/items/route.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/auth/callback/page": "app/auth/callback/page.js",
+  "/admin/page": "app/admin/page.js",
   "/items/page": "app/items/page.js",
-  "/page": "app/page.js"
+  "/api/stats/route": "app/api/stats/route.js"
 }

@@ -2,6 +2,7 @@ import React from 'react'
 import { Sidebar } from '../components/Sidebar'
 import { Header } from '../components/Header'
 import { DashboardStats } from '../components/DashboardStats'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
 
 export default async function DashboardPage() {
   // Fetch real statistics from the API
@@ -26,18 +27,20 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="flex h-screen">
-      {/* Sidebar */}
-      <div className="w-64 flex-shrink-0">
-        <Sidebar />
-      </div>
-      
-      {/* Main content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header title="Dashboard" />
+    <ProtectedRoute requiredRole="viewer">
+      <div className="flex h-screen">
+        {/* Sidebar */}
+        <div className="w-64 flex-shrink-0">
+          <Sidebar />
+        </div>
         
-        <DashboardStats stats={stats} />
+        {/* Main content */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <Header title="Dashboard" />
+          
+          <DashboardStats stats={stats} />
+        </div>
       </div>
-    </div>
+    </ProtectedRoute>
   )
 }

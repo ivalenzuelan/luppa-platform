@@ -4,8 +4,9 @@ import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '../lib/utils'
+import { useAuth } from '@/contexts/AuthContext'
 
-const navigation = [
+const baseNavigation = [
   { name: 'Dashboard', href: '/', icon: '📊' },
   { name: 'Found Items', href: '/items', icon: '📦' },
   { name: 'Lost Reports', href: '/reports', icon: '🔍' },
@@ -15,6 +16,18 @@ const navigation = [
 
 export function Sidebar() {
   const pathname = usePathname()
+  const { user, orgUser } = useAuth()
+  // orgUser may not have an email property, so only use user.email
+  const email = (user?.email as string | undefined)
+  const role = (orgUser && 'role' in orgUser) ? (orgUser.role as string | undefined) : undefined
+
+  const navigation = React.useMemo(() => {
+    const items = [...baseNavigation]
+    if (role === 'admin') {
+      items.push({ name: 'Admin', href: '/admin', icon: '🛠️' } as any)
+    }
+    return items
+  }, [role])
 
   return (
     <div className="flex h-full flex-col bg-white shadow-lg">
@@ -50,8 +63,8 @@ export function Sidebar() {
             <span className="text-sm font-medium">👤</span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-gray-900">Staff User</p>
-            <p className="text-xs text-gray-500 truncate">admin@luppa.com</p>
+            <p className="text-sm font-medium text-gray-900">{role ? role.toUpperCase() : 'User'}</p>
+            <p className="text-xs text-gray-500 truncate">{email || '—'}</p>
           </div>
         </div>
       </div>

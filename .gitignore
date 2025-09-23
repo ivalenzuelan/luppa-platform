@@ -4,3 +4,16 @@ node_modules
 node_modules
 luppa-platform/
 node_modules/
+
+# Ignore environment files
+.env
+.env.*
+.env.local
+*.env
+**/.env*
+
+# Allow example env files to be committed
+!.env.example
+!.env.*.example
+!**/.env.example
+!**/.env.*.example

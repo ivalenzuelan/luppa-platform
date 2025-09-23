@@ -92,9 +92,9 @@ async function testAdminConnection() {
     
     log('🔌 Attempting to connect with admin credentials...')
     
-    // Test basic connection
+    // Test basic connection against a public table
     const { data, error } = await supabase
-      .from('_supabase_migrations')
+      .from('found_item')
       .select('*')
       .limit(1)
     
@@ -136,9 +136,9 @@ async function testClientConnection() {
     
     log('🔌 Attempting to connect with client credentials...')
     
-    // Test basic connection
+    // Test basic connection against a public table
     const { data, error } = await supabase
-      .from('_supabase_migrations')
+      .from('found_item')
       .select('*')
       .limit(1)
     
@@ -184,7 +184,7 @@ async function testTransactionPooler() {
     const concurrentConnections = 10
     const promises = Array.from({ length: concurrentConnections }, (_, i) => 
       supabase
-        .from('_supabase_migrations')
+        .from('found_item')
         .select('*')
         .limit(1)
         .then(result => ({ index: i, result }))
@@ -242,8 +242,8 @@ async function testDatabaseOperations() {
     // Test 1: Simple select
     log('   Testing SELECT operation...')
     const { data: selectData, error: selectError } = await supabase
-      .from('_supabase_migrations')
-      .select('version, name')
+      .from('found_item')
+      .select('id, created_at')
       .limit(5)
     
     if (selectError) {
@@ -255,7 +255,7 @@ async function testDatabaseOperations() {
     // Test 2: Count operation
     log('   Testing COUNT operation...')
     const { count, error: countError } = await supabase
-      .from('_supabase_migrations')
+      .from('found_item')
       .select('*', { count: 'exact', head: true })
     
     if (countError) {
@@ -267,9 +267,9 @@ async function testDatabaseOperations() {
     // Test 3: Order by operation
     log('   Testing ORDER BY operation...')
     const { data: orderData, error: orderError } = await supabase
-      .from('_supabase_migrations')
-      .select('version, name')
-      .order('version', { ascending: false })
+      .from('found_item')
+      .select('id, created_at')
+      .order('created_at', { ascending: false })
       .limit(3)
     
     if (orderError) {

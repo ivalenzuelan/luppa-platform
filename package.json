@@ -1,10 +1,18 @@
 {
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
-    "dotenv": "^17.2.2"
+    "dotenv": "^17.2.2",
+    "framer-motion": "^12.23.19",
+    "lucide-react": "^0.544.0",
+    "next-themes": "^0.4.6",
+    "sonner": "^2.0.7"
   },
   "scripts": {
     "type-check": "turbo type-check",
     "build:shared": "cd packages/shared && npm run build"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9"
   }
 }

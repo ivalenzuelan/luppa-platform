@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434" # local dev; don’t expose in prod
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    # If you have an NVIDIA GPU, uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - capabilities: ["gpu"]
+
+  ai-service:
+    build: ./services/ai-service
+    container_name: ai-service
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_CHAT_MODEL=llama3.1:8b
+      - OLLAMA_EMBED_MODEL=nomic-embed-text
+    depends_on:
+      - ollama
+    volumes:
+      - ./services/ai-service/app:/app/app
+
+volumes:
+  ollama:
